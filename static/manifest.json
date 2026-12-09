@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "overlaY",
+  "version": "0.1.0",
+  "description": "Draw, comment and record over any web app, layer by layer, and export it for an agent.",
+  "icons": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" },
+  "action": {
+    "default_title": "overlaY: turn the overlay on or off",
+    "default_icon": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" }
+  },
+  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "permissions": ["storage", "unlimitedStorage", "tabs", "scripting", "tabCapture", "offscreen", "downloads"],
+  "host_permissions": ["<all_urls>"],
+  "content_scripts": [{ "matches": ["<all_urls>"], "js": ["content.js"], "run_at": "document_idle" }],
+  "commands": {
+    "_execute_action": { "suggested_key": { "default": "Alt+Shift+X" }, "description": "Turn the overlay on or off; stops a recording" },
+    "record": { "suggested_key": { "default": "Alt+Shift+R" }, "description": "Frame a recording or stop and review" },
+    "marker": { "suggested_key": { "default": "Alt+Shift+M" }, "description": "Mark a moment in the recording" },
+    "interact": { "suggested_key": { "default": "Alt+Shift+I" }, "description": "Switch between page interaction and drawing" }
+  },
+  "web_accessible_resources": [{ "resources": ["overlay.html"], "matches": ["<all_urls>"] }]
+}

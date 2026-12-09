@@ -1,0 +1,26 @@
+/* The options page shares the overlay tokens, without its transparent, clipped viewport. */
+html:has(.options-body), .options-body, .options-body #root { height: auto; min-height: 100%; overflow: visible; background: var(--surface) !important; }
+.options-body #root { min-height: 100dvh; }
+.keyboard-settings { max-width: 640px; margin: 0 auto; padding: var(--s4) var(--s3); display: flex; flex-direction: column; gap: var(--s4); }
+.keyboard-settings header, .keyboard-settings form, .keyboard-settings section { display: flex; flex-direction: column; gap: var(--s2); }
+.keyboard-settings header { gap: var(--s1); }
+.keyboard-settings h1, .keyboard-settings h2, .keyboard-settings p { margin: 0; }
+.keyboard-settings h1 { font-size: 20px; font-weight: 600; letter-spacing: -.02em; }
+.keyboard-settings h2, .keyboard-settings legend { font-size: 13px; font-weight: 600; letter-spacing: -.01em; }
+.keyboard-settings p { max-width: 65ch; }
+.keyboard-settings fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.keyboard-settings legend { padding: 0; margin-bottom: var(--s1); }
+.modifier-keys { display: flex; flex-wrap: wrap; gap: var(--s1); margin-top: var(--s2); }
+.modifier-keys label { display: inline-flex; align-items: center; gap: var(--s1); min-height: var(--control); padding: var(--s1); border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-2); transition: background-color var(--move) var(--ease), border-color var(--move) var(--ease); }
+.modifier-keys label:has(:checked) { background: var(--accent-soft); border-color: var(--accent); }
+.modifier-keys input { margin: 0; accent-color: var(--accent); }
+.settings-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1); }
+.super-preview { margin-left: auto; font-size: 13px; line-height: 24px; padding: 0 var(--s1); }
+.keyboard-settings [role="status"]:empty { display: none; }
+.keyboard-settings [role="alert"] { color: var(--danger); }
+.shortcut-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s1) var(--s4); margin: 0; }
+.shortcut-list > div { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s1); min-width: 0; }
+.shortcut-list dt { overflow-wrap: anywhere; }
+.shortcut-list dd { margin: 0; flex: none; }
+.keyboard-settings section > .button { align-self: flex-start; }
+@media (max-width: 560px) { .shortcut-list { grid-template-columns: minmax(0, 1fr); } .keyboard-settings { padding: var(--s3) var(--s2); } }
