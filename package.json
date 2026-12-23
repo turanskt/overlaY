@@ -4,6 +4,10 @@
   "private": true,
   "type": "module",
   "description": "Draw, comment and record over any web app, layer by layer, and export it for an agent.",
+  "keywords": ["pi-package"],
+  "pi": {
+    "skills": ["./skills"]
+  },
   "scripts": {
     "build": "node build.mjs",
     "watch": "node build.mjs --watch",

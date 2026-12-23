@@ -14,4 +14,8 @@ overlaY is a Chromium-based browser extension for giving a coding agent visual f
 2. **A2 — Extract:** Unzip it into a folder accessible to your harness and give the agent that folder's path.
 3. **A3 — Read:** Start with `index.md`. Follow its references to layer JSON, screenshots, recordings, and frame or span notes when present.
 
+## Optional pi skill
+
+The repository ships an optional `overlay` skill in `skills/overlay/`. pi users can install it with `pi install git:github.com/turanskt/overlaY`; `pi update --extensions` keeps it current. Other harnesses can copy that `SKILL.md` or skip it.
+
 The export uses ordinary Markdown, JSON, and media files, not a harness-specific format. Reading the text requires only file access; inspecting images or video depends on the tools available in your harness.
